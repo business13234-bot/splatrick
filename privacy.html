@@ -12,8 +12,8 @@
 <header><img src="logo.png" alt=""><a href="./">Splatrick</a><nav><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a></nav></header>
 
 <h1>Privacy Policy</h1>
-<p class="lead">Last updated: 25 November 2026</p>
-<p>This policy explains what the Android game Splatrick ("the game", "we") does with information. In short: you sign in with Google so your progress can be saved and shown in the ranking, the game shows ads from Google, and you can delete your account at any time inside the game.</p>
+<p class="lead">Last updated: 18 December 2026</p>
+<p>This policy explains what the Android game Splatrick ("the game", "we") does with information. In short: you sign in with Google so your progress can be saved and shown in the ranking, the game shows ads from Google, inviting friends can turn the ads off for a while, and you can delete your account at any time inside the game. Nothing in the game costs money.</p>
 
 <h2>1. Signing in with Google</h2>
 <p>The game asks you to sign in with your Google account. Google gives the sign-in service (Firebase Authentication, run by Google) your account number, name, e-mail address and profile picture address. The sign-in service uses them to recognise your account. The game's own records hold only an account number made by the sign-in service. Your e-mail address and picture are never shown to other players and are not stored with your progress.</p>
@@ -34,17 +34,23 @@
 <p>The game shows full-screen ads from Google AdMob before new levels. To show and measure ads and to prevent fraud, Google and its advertising partners may collect or use device identifiers such as the advertising ID, the IP address (which can show your approximate location), information about the device and the app, and how you use the ad. We do not give Google your player name, your progress or your account number for this purpose. Where the law requires it (for example in the European Economic Area, the United Kingdom and Switzerland), you are asked for your choice first, and you can change it in the game under Settings, Privacy. You can also reset or delete the advertising ID in your phone's settings.</p>
 <p>Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
 
-<h2>5. Payments</h2>
-<p>If you buy "Remove ads", Google Play handles the payment. We never receive your card, bank or billing details. Google Play keeps a scrambled form of your game account number with the purchase so that it works for the account that bought it.</p>
+<h2>5. Inviting friends</h2>
+<p>Every 10 friends who start playing through your invite give you 30 days of Premium, with no ads. To make this fair, we keep these records on our invite server (Cloudflare Workers and D1):</p>
+<ul>
+<li>your invite code and your account number;</li>
+<li>which account invited which account, and when;</li>
+<li>a scrambled number made from your phone's Android ID (a one-way SHA-256 code, never the ID itself), so that one phone counts only once.</li>
+</ul>
+<p>When a friend's invite is counted, the game asks Google Play (the Play Integrity API) whether the game came from Google Play and runs on a real phone. Google sends us only this answer. Emulators, a phone that was counted before and a second account on the same phone do not count. Invited friends cannot see who else was invited. There are no purchases in the game.</p>
 
 <h2>6. What we do not do</h2>
 <p>We do not sell your name, your e-mail address or your progress. We do not read your contacts, messages, photos (other than a file you pick yourself), location, camera or microphone.</p>
 
 <h2>7. Keeping and deleting data</h2>
-<p>Your data is kept while you have an account. Daily ranking entries are removed a few days after their day is over. You can delete your account in the game: open Settings, then Privacy, then Delete my account. This erases your progress, name, ranking entries and sign-in record from our servers at once. It cannot be undone. See <a href="delete-account.html">how to delete your account</a> if you no longer have the game.</p>
+<p>Your data is kept while you have an account. Daily ranking entries are removed a few days after their day is over. You can delete your account in the game: open Settings, then Privacy, then Delete my account. This erases your progress, name, ranking entries, invite code and sign-in record from our servers at once. The scrambled phone number of a counted invite is kept, without your account, so that the same phone cannot be counted again. It cannot be undone. See <a href="delete-account.html">how to delete your account</a> if you no longer have the game.</p>
 
 <h2>8. Security</h2>
-<p>All connections are encrypted. The server lets each player change only their own records.</p>
+<p>All connections are encrypted. The server lets each player change only their own records. Invite counts are decided only by the invite server, never by the phone.</p>
 
 <h2>9. Children</h2>
 <p>The game is made for players aged 13 and over. We do not knowingly collect information from children under 13. If you believe a child has signed in, contact us and we will delete the account.</p>
